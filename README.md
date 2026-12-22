@@ -20,7 +20,8 @@ node agentic-web/skills/agentify-website/scripts/serve_site.mjs . --port 8080
 ```
 
 Open http://localhost:8080/. To use the assistant for free, open **AI model settings** and choose
-**Connect with OpenRouter**. You can also add a key from another AI provider. On `localhost` the runtime also saves the key in a cookie that other local sites
+**Connect with OpenRouter**. You can also add a key from another AI provider.
+When the free model is busy, OpenRouter moves to the next one listed in `js/free-models.js`. On `localhost` the runtime also saves the key in a cookie that other local sites
 can read, so use one with a low spending limit. When you finish, delete the saved setup, then close
 the tab.
 

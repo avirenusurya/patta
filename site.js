@@ -2,6 +2,7 @@
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
 import { App } from "./js/page.js";
+import { FreeModels } from "./js/free-models.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -40,6 +41,9 @@ export class AssistantMount {
     const siteBase = new URL("./", import.meta.url).href;
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
+      // The panel reads the free model's name as it loads, so set that first.
+      const { OpenRouterConnect } = await import("./runtime/openrouter-connect.js");
+      FreeModels.install(OpenRouterConnect);
       const { boot } = await import("./runtime/index.js");
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
