@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patta: is your medicine priced above the legal limit?</title>
+  <meta name="description" content="India sets a legal price ceiling for hundreds of medicines. Type what is printed on your strip and what it cost, and see whether it is above the limit.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#17378f">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#price-form">Skip to the price check</a>
+
+  <header class="top">
+    <a class="brand" href="#top" id="top"><span lang="hi" class="brand-hi">पत्ता</span> <span class="brand-en">Patta</span></a>
+    <nav aria-label="Sections">
+      <a href="#bill">Your bill</a>
+      <a href="#assistant">Ask Patta</a>
+      <a href="#rules">How it decides</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="counter" aria-labelledby="page-title">
+      <div class="ask">
+        <h1 id="page-title">Is your medicine priced above the legal limit?</h1>
+        <p class="lead">India caps the price of <span id="price-count">911</span> medicine strengths and packs. Take out the strip and check yours.</p>
+
+        <form id="price-form" novalidate>
+          <div id="search-box" class="field">
+            <label for="medicine">Generic name on the pack</label>
+            <input id="medicine" type="search" autocomplete="off" spellcheck="false" placeholder="paracetamol 650" aria-describedby="medicine-hint medicine-error match-note">
+            <p class="hint" id="medicine-hint">Not the brand. It is often in smaller letters near the brand name.</p>
+            <p class="error" id="medicine-error" role="alert"></p>
+            <p class="note" id="match-note" role="status"></p>
+            <ul id="matches" class="matches" hidden></ul>
+          </div>
+          <div id="chosen-box" class="chosen" hidden>
+            <div>
+              <p class="chosen-name" id="chosen-name"></p>
+              <p id="chosen-form"></p>
+              <p class="chosen-ceiling" id="chosen-ceiling"></p>
+            </div>
+            <button type="button" class="plain" id="change-medicine">Change</button>
+          </div>
+          <div class="pair">
+            <div class="field">
+              <label for="quantity" id="quantity-label">How many tablets for that price?</label>
+              <input id="quantity" inputmode="decimal" autocomplete="off" aria-describedby="quantity-hint quantity-error">
+              <p class="hint" id="quantity-hint">Count the whole amount you paid for.</p>
+              <p class="error" id="quantity-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="price">Price in ₹</label>
+              <input id="price" inputmode="decimal" autocomplete="off" aria-describedby="price-hint price-error">
+              <p class="hint" id="price-hint">The MRP on the pack, or what the shop charged.</p>
+              <p class="error" id="price-error" role="alert"></p>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="main-button">Check the price</button>
+            <button type="button" class="plain on-dark" id="try-example">Fill in the example</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="foil" id="result">
+        <p class="foil-print" id="foil-print" aria-hidden="true"></p>
+        <div class="foil-body">
+          <p class="example-tag" id="example-tag">Example price</p>
+          <h2 id="verdict" tabindex="-1"></h2>
+          <p class="limit-line" id="limit-line"></p>
+          <div id="figure"></div>
+          <p class="overprint" id="overprint"></p>
+          <div id="check-first" class="check-first" hidden>
+            <h3>Before you complain, check that</h3>
+            <ul id="check-first-list"></ul>
+          </div>
+          <p class="source"><span id="source-text"></span> <a id="source-link" target="_blank" rel="noopener"></a></p>
+          <div class="actions">
+            <button type="button" class="main-button dark" id="add-to-bill" hidden>Add to your bill</button>
+            <p id="add-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bill" class="sheet" aria-labelledby="bill-title">
+      <h2 id="bill-title" tabindex="-1">Your bill</h2>
+      <p id="bill-empty">Add each medicine you check. Patta adds up what is above the limit and writes the complaint for you.</p>
+      <table id="bill-table" hidden>
+        <thead>
+          <tr><th scope="col">Medicine</th><th scope="col">Quantity</th><th scope="col">Price</th><th scope="col">Highest legal</th><th scope="col">Above limit</th><th scope="col"><span class="unseen">Remove</span></th></tr>
+        </thead>
+        <tbody id="bill-rows"></tbody>
+      </table>
+      <p id="bill-total" class="bill-total" role="status" hidden></p>
+
+      <form id="complaint-form" novalidate hidden>
+        <h3>Write the complaint</h3>
+        <p>It goes to NPPA, the government body that sets these prices. All four boxes are optional.</p>
+        <div class="grid">
+          <div class="field"><label for="shop">Shop</label><input id="shop" autocomplete="off" maxlength="80"></div>
+          <div class="field"><label for="city">City or town</label><input id="city" autocomplete="off" maxlength="60"></div>
+          <div class="field"><label for="purchase-date">Bought on</label><input id="purchase-date" type="date"></div>
+          <div class="field"><label for="bill-number">Bill number</label><input id="bill-number" autocomplete="off" maxlength="40"></div>
+        </div>
+        <p class="error" id="complaint-error" role="alert"></p>
+        <button type="submit" class="main-button">Write the complaint</button>
+      </form>
+
+      <div id="letter-box" hidden>
+        <pre id="letter" tabindex="0" aria-label="Your complaint"></pre>
+        <div class="actions">
+          <button type="button" class="main-button" id="email-letter">Open in your email app</button>
+          <button type="button" class="plain" id="copy-letter">Copy the complaint</button>
+        </div>
+        <p id="letter-status" role="status"></p>
+        <p>You can also call NPPA’s free helpline on <a href="tel:1800111255">1800 111 255</a>.</p>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Patta</h2>
+      <p>Tell it what you bought, in your own words and your own language. It looks up each price, fills in your bill and writes the complaint.</p>
+      <p class="assistant-note">Your messages and the medicines on this page go to the AI provider you choose in the settings below. The check and the bill above work without it.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="rules" class="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">How Patta decides</h2>
+      <p class="sum">ceiling × quantity + GST = the highest legal price</p>
+      <div class="columns">
+        <div>
+          <h3>Where the ceilings come from</h3>
+          <p>From the price orders of the National Pharmaceutical Pricing Authority (NPPA), in force since 1 April 2026, with the changes published up to 2 November 2026.</p>
+          <ul>
+            <li><a href="https://nppa.gov.in/storage/uploads/tender/0fd8be342c35d5a46a13b281cadc5e4f.pdf">S.O. 1575(E)</a>: 767 prices</li>
+            <li><a href="https://nppa.gov.in/storage/uploads/tender/0d883ca9b600c8a13cec452376176fc4.pdf">S.O. 1581(E)</a>: 138 prices</li>
+            <li><a href="https://nppa.gov.in/storage/uploads/tender/99a121ab98c1267e155d9cdbac87a654.pdf">S.O. 1582(E)</a>: 6 prices</li>
+            <li>Six later orders that changed 10 of them</li>
+          </ul>
+          <p>You can <a href="data/ceilings.json">download all of them as data</a>.</p>
+        </div>
+        <div>
+          <h3>Tax</h3>
+          <p>Ceilings do not include GST. Medicines have been <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc2025912633801.pdf">taxed at 5% or nothing</a> since September 2025. Patta always allows 5%, so a price is never called too high because of tax. A few items that may not be taxed as medicines, such as nicotine gum and medical gases, are allowed 18%.</p>
+        </div>
+        <div>
+          <h3>What it cannot tell you</h3>
+          <ul>
+            <li>Whether a medicine without a ceiling is fairly priced. Many have none.</li>
+            <li>Prices NPPA approved separately for one maker’s special pack or new combination.</li>
+            <li>What a brand contains, or whether you should change medicines. Ask your doctor or pharmacist.</li>
+          </ul>
+          <p>NPPA’s own app, Pharma Sahi Daam, also lists prices by brand.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="builders" aria-labelledby="builders-title">
+      <h2 id="builders-title">For other websites’ assistants</h2>
+      <p>A pharmacy, clinic or consumer site can let its own assistant ask Patta for a legal price. It gets two look-ups, <code>find_medicine</code> and <code>check_price</code>, and nothing about you or your bill. Point it at this address:</p>
+      <p><code id="network-url">patta_assistant</code></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Patta is an independent project. It is not run by NPPA or the government, and it is not medical or legal advice. What you type in the check or the bill stays in this tab, and is gone when you close it, unless you use the assistant or the email button.</p>
+  </footer>
+</body>
+</html>

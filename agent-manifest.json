@@ -1,0 +1,85 @@
+{
+  "brand": "Patta Assistant",
+  "networks": [
+    {
+      "name": "patta_assistant",
+      "front_man": "patta_assistant",
+      "hocon": "./patta_assistant.network.json",
+      "description": "Tell me what is printed on your medicine and what it cost. I will check it against India's legal price limit.",
+      "tags": [
+        "agentified-website",
+        "health",
+        "consumer-rights",
+        "india"
+      ],
+      "sample_queries": [
+        "I paid ₹45 for 15 tablets of paracetamol 650 mg. Is that above the legal limit?",
+        "What is the most a shop can charge for 10 tablets of metformin 500 mg?",
+        "Add these to my bill: 10 amlodipine 5 mg tablets for ₹30 and 10 telmisartan 40 mg tablets for ₹60.",
+        "I paid ₹150 for 3 azithromycin 500 mg tablets at City Medicals in Chennai. Write the complaint and open it in my email.",
+        "एज़िथ्रोमाइसिन 500 mg की 3 गोलियों का ज़्यादा से ज़्यादा कितना दाम लिया जा सकता है?",
+        "Which cheaper brand should I switch to?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "patta_assistant",
+    "front_man": "patta_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#17378f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "patta_assistant",
+        "front_man": "patta_assistant",
+        "aliases": [
+          "patta_assistant"
+        ],
+        "url": "patta_assistant"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_medicine",
+      "check_price",
+      "get_bill",
+      "add_to_bill",
+      "remove_from_bill",
+      "write_complaint",
+      "open_complaint_email"
+    ]
+  }
+}

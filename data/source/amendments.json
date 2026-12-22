@@ -1,0 +1,6 @@
+[{"id":"a2681","so":"S.O. 2681(E)","date":"2026-05-27","file":"review-c-56263ac8b10f391f7b488b31dc53dc73.pdf","rows":[{"n":95,"name":"Benzathine","old":11.97,"new":13.42}]},
+{"id":"a3004","so":"S.O. 3004(E)","date":"2026-06-11","file":"cisplatin-aa1ee6fd3965d662b8f4bdb981783485.pdf","rows":[{"n":141,"name":"Carboplatin","new":90.74},{"n":182,"name":"Cisplatin","new":10.89}]},
+{"id":"a3005","so":"S.O. 3005(E)","date":"2026-06-11","file":"anti-tetanus-8787c4422856beb6644c1da23d7fd15b.pdf","rows":[{"n":59,"name":"Anti-Tetanus","new":1912.02},{"n":60,"name":"Anti-Tetanus","new":2881.19}]},
+{"id":"a3006","so":"S.O. 3006(E)","date":"2026-06-11","file":"bcg-vaccine-6bc1c11c39cca0a0e8994f99b99a5e1d.pdf","rows":[{"n":92,"name":"BCG","old":8.20,"new":9.89},{"n":472,"name":"Measles","old":72.90,"new":87.93},{"n":473,"name":"Measles","old":51.40,"new":62.00}]},
+{"id":"a3715","so":"S.O. 3715(E)","date":"2026-07-08","file":"anti-rabies-10-07-2026.pdf","rows":[{"n":58,"name":"Anti-rabies","old":112.19,"new":119.48}]},
+{"id":"a6001","so":"S.O. 6001(E)","date":"2026-11-02","file":"review-04-11-2026.pdf","rows":[{"n":562,"name":"Oxaliplatin","old":2287.59,"new":2285.84}]}]

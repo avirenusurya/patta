@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "patta_assistant",
+      "front_man": "patta_assistant",
+      "aliases": [
+        "patta_assistant"
+      ],
+      "url": "patta_assistant"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
