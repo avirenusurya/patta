@@ -1,5 +1,7 @@
 # Patta (पत्ता)
 
+**Live: https://avirenusurya.github.io/patta/**
+
 *Patta* is Hindi for a strip of tablets. Type what is printed on yours and what it cost, and Patta
 tells you whether that is above India's legal price limit, by how much, and which government order
 says so. If it is, Patta writes the complaint.
@@ -17,8 +19,8 @@ git clone https://github.com/cognizant-ai-labs/agentic-web
 node agentic-web/skills/agentify-website/scripts/serve_site.mjs . --port 8080
 ```
 
-Open http://localhost:8080/. To use the assistant, open **AI model settings** and add a key from
-your AI provider. On `localhost` the runtime also saves the key in a cookie that other local sites
+Open http://localhost:8080/. To use the assistant for free, open **AI model settings** and choose
+**Connect with OpenRouter**. You can also add a key from another AI provider. On `localhost` the runtime also saves the key in a cookie that other local sites
 can read, so use one with a low spending limit. When you finish, delete the saved setup, then close
 the tab.
 
@@ -86,7 +88,7 @@ node agentic-web/skills/agentify-website/scripts/build_network.mjs patta_assista
 
 ## Call it from another site
 
-The network address is this site's folder, then `patta_assistant`. Callers get `find_medicine` and
+The network address is `https://avirenusurya.github.io/patta/patta_assistant`. Callers get `find_medicine` and
 `check_price`, which return only published government prices. They run in a hidden frame that cannot see a
 visitor's bill.
 
