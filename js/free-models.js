@@ -7,11 +7,15 @@
  */
 export class FreeModels {
   /**
-   * In the order to try. All can use tools. On 22 December 2026 OpenRouter listed none of them
-   * as training on messages: check that before adding one, since people type their medicines.
-   * GLM keeps no messages, Flint keeps them, and Gemma keeps them for 55 days.
+   * In the order to try: OpenRouter takes three at most. All can use tools, and answer fast
+   * enough to finish a complaint in the runtime's 90 seconds.
+   *
+   * People type their medicines, so what happens to messages matters. On 22 December 2026
+   * OpenRouter listed Gemma as keeping them for 55 days and GLM as not keeping them, neither
+   * training on them. NVIDIA uses them to improve its products, so it is last, and index.html
+   * says so. Keep that note true when this list changes.
    */
-  static MODELS = ["z-ai/glm-5.3:free", "recursive/flint-v1.1:free", "google/gemma-4-31b-it:free"];
+  static MODELS = ["google/gemma-4-26b-a4b-it:free", "z-ai/glm-5.3:free", "nvidia/nemotron-3.5-lightning:free"];
 
   /** The models to send for a visitor's choice. A paid choice gets no backups. */
   static listFor(model) {

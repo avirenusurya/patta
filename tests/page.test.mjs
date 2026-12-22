@@ -5,6 +5,7 @@ import test from "node:test";
 import { StubDocument } from "./stub_document.mjs";
 
 globalThis.document = StubDocument.fromHtml(await readFile(new URL("../index.html", import.meta.url), "utf8"), "http://localhost:8080/");
+const { PriceBook } = await import("../js/price-book.js");
 const { App } = await import("../js/page.js");
 App.page.bill.now = () => new Date("2026-12-22T06:00:00Z");
 const $ = (id) => document.getElementById(id);
@@ -49,9 +50,19 @@ test("submitting with a mistake names the field and keeps the bill as it was", (
 test("the button and the assistant's action store the same line", () => {
   $("add-to-bill").dispatch("click");
   const byHand = App.page.getState().bill.items[0];
-  const byAssistant = App.page.addToBill({id: "1575-50", quantity: 10, price: 260}).bill.items[1];
-  assert.deepEqual({...byAssistant, line: 0}, {...byHand, line: 0});
-  assert.equal($("bill-rows").children.length, 2);
+  // The same medicine again is one purchase, not two, whoever adds it.
+  const again = App.page.addToBill({id: "1575-50", quantity: 10, price: 260});
+  assert.equal(again.note, App.ALREADY_ON_BILL);
+  $("add-to-bill").dispatch("click");
+  assert.equal($("add-status").textContent, App.ALREADY_ON_BILL);
+  assert.equal($("bill-rows").children.length, 1);
+  App.page.removeFromBill(byHand.line);
+  const added = App.page.addToBill({id: "1575-50", quantity: 10, price: 260});
+  assert.equal(added.note, undefined);
+  assert.deepEqual({...added.bill.items[0], line: 0}, {...byHand, line: 0});
+  // The assistant gets the whole check back, so it need not ask again.
+  assert.deepEqual(added.check, App.forAgent(PriceBook.check({id: "1575-50", quantity: 10, price: 260})));
+  assert.equal($("bill-rows").children.length, 1);
   assert.equal($("complaint-form").hidden, false);
 });
 

@@ -18,7 +18,7 @@ const ACTIONS = [
   },
   {
     name: "add_to_bill",
-    description: "Call it only when the visitor asks to add, save or report a medicine. Adds one medicine to the bill on the page, with its verdict. Find its id first. Returns the bill.",
+    description: "Call it only when the visitor asks to add, save or report a medicine. Checks the price and adds the medicine to the bill on the page. Find its id first. Returns the full check, so do not also call website_check_price, and the bill.",
     effect: "write",
     inputSchema: {
       type: "object",

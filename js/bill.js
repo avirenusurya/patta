@@ -80,6 +80,12 @@ export class Bill {
     if (!check.ok) {
       return check;
     }
+    // An assistant that ran out of time may add the same medicine again. Counting it twice would
+    // overstate the complaint.
+    const same = this.lines.find(({input: old}) => old.id === input.id && old.quantity === input.quantity && old.price === input.price);
+    if (same) {
+      return {ok: true, line: same.line, check: same.check, alreadyOnBill: true};
+    }
     if (this.lines.length >= Bill.MOST_LINES) {
       return {ok: false, reason: `The list holds ${Bill.MOST_LINES} medicines. Remove one first.`, field: "id"};
     }
@@ -87,7 +93,7 @@ export class Bill {
     this.nextLine += 1;
     this.lines.push(line);
     this.changed();
-    return {ok: true, line: line.line};
+    return {ok: true, line: line.line, check};
   }
 
   remove(number) {

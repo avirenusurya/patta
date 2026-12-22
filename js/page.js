@@ -35,6 +35,8 @@ export class App {
     this.checked = null;
   }
 
+  static ALREADY_ON_BILL = "This is already on the bill, so it was not added again. For two purchases, enter the total quantity and price.";
+
   /** This tab's storage, or null where the browser blocks it. */
   static tabStorage() {
     try {
@@ -77,7 +79,13 @@ export class App {
       return added;
     }
     this.showBill();
-    return {ok: true, line: added.line, bill: this.bill.state()};
+    return {
+      ok: true,
+      line: added.line,
+      ...(added.alreadyOnBill ? {note: App.ALREADY_ON_BILL} : {}),
+      check: App.forAgent(added.check),
+      bill: this.bill.state(),
+    };
   }
 
   removeFromBill(line) {
@@ -141,7 +149,7 @@ export class App {
     $("add-to-bill").addEventListener("click", () => {
       const {id, quantity} = this.checked;
       const added = this.addToBill({id, quantity, price: this.checked.paise.paid / 100});
-      $("add-status").textContent = added.ok ? "Added to your bill below." : added.reason;
+      $("add-status").textContent = added.ok ? added.note ?? "Added to your bill below." : added.reason;
     });
     $("complaint-form").addEventListener("submit", (event) => {
       event.preventDefault();

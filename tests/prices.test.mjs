@@ -176,7 +176,7 @@ test("the complaint needs something to report, and leaves the name and phone bla
 test("a complaint too long for an email link is refused, with a way out", () => {
   const bill = new Bill(() => new Date("2026-12-22T06:00:00Z"));
   for (let index = 0; index < 8; index += 1) {
-    bill.add({id: "1575-569", quantity: 15, price: 45});
+    bill.add({id: "1575-569", quantity: 15, price: 45 + index});
   }
   bill.write({});
   assert.match(bill.checkEmail(bill.version).reason, /Copy it instead/);
@@ -212,4 +212,17 @@ test("the bill survives a reload of its tab, and ignores anything odd in storage
     kept.set([...kept.keys()][0], odd);
     assert.deepEqual(new Bill(now, store).lines, []);
   }
+});
+
+test("adding the same medicine, quantity and price again does not count it twice", () => {
+  const bill = new Bill(() => new Date("2026-12-22T06:00:00Z"));
+  const first = bill.add({id: "1575-83", quantity: 3, price: 150});
+  const {version} = bill;
+  const again = bill.add({id: "1575-83", quantity: 3, price: 150});
+  assert.equal(again.alreadyOnBill, true);
+  assert.equal(again.line, first.line);
+  assert.equal(bill.version, version);
+  assert.equal(bill.state().totalAboveLimit, "₹73.95");
+  assert.equal(bill.add({id: "1575-83", quantity: 6, price: 300}).alreadyOnBill, undefined);
+  assert.equal(bill.lines.length, 2);
 });
